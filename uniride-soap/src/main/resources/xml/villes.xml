@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Référentiel des villes, points de rendez-vous et distances routières.
+  Utilisé par le service SOAP Tarification pour calculer un prix conseillé
+  et par l'interface pour proposer des points de rendez-vous.
+  Validé par villes.xsd.
+-->
+<referentiel xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="villes.xsd">
+    <parametres>
+        <prixCarburantLitre>2.525</prixCarburantLitre>  <!-- dinars / litre -->
+        <consommationL100km>7</consommationL100km>       <!-- litres / 100 km -->
+        <facteurRoute>1.25</facteurRoute>                <!-- distance à vol d'oiseau x facteur = distance route estimée -->
+        <co2KgParKm>0.12</co2KgParKm>                    <!-- kg de CO2 par km et par voiture -->
+    </parametres>
+
+    <villes>
+        <ville code="SFX">
+            <nom>Sfax</nom>
+            <latitude>34.740</latitude>
+            <longitude>10.760</longitude>
+            <pointRdv>Faculté des Sciences - entrée principale</pointRdv>
+            <pointRdv>ENIS - route de Soukra</pointRdv>
+            <pointRdv>FSEGS - route de l'Aéroport</pointRdv>
+            <pointRdv>Gare SNCFT de Sfax</pointRdv>
+            <pointRdv>Bab Bhar</pointRdv>
+            <pointRdv>Place Hédi Chaker</pointRdv>
+        </ville>
+        <ville code="SEZ">
+            <nom>Sakiet Ezzit</nom>
+            <latitude>34.800</latitude>
+            <longitude>10.760</longitude>
+            <pointRdv>Rond-point de Sakiet Ezzit</pointRdv>
+            <pointRdv>Station Agil route de Tunis</pointRdv>
+        </ville>
+        <ville code="SED">
+            <nom>Sakiet Eddaier</nom>
+            <latitude>34.800</latitude>
+            <longitude>10.780</longitude>
+            <pointRdv>Mairie de Sakiet Eddaier</pointRdv>
+        </ville>
+        <ville code="THY">
+            <nom>Thyna</nom>
+            <latitude>34.670</latitude>
+            <longitude>10.700</longitude>
+            <pointRdv>Centre de Thyna</pointRdv>
+        </ville>
+        <ville code="AGB">
+            <nom>Agareb</nom>
+            <latitude>34.740</latitude>
+            <longitude>10.530</longitude>
+            <pointRdv>Place d'Agareb</pointRdv>
+        </ville>
+        <ville code="MHR">
+            <nom>Mahrès</nom>
+            <latitude>34.530</latitude>
+            <longitude>10.500</longitude>
+            <pointRdv>Corniche de Mahrès</pointRdv>
+        </ville>
+        <ville code="JEM">
+            <nom>El Jem</nom>
+            <latitude>35.300</latitude>
+            <longitude>10.710</longitude>
+            <pointRdv>Amphithéâtre d'El Jem</pointRdv>
+        </ville>
+        <ville code="TUN">
+            <nom>Tunis</nom>
+            <latitude>36.810</latitude>
+            <longitude>10.180</longitude>
+            <pointRdv>Station Bab Saadoun</pointRdv>
+            <pointRdv>Campus El Manar</pointRdv>
+            <pointRdv>Place Barcelone</pointRdv>
+        </ville>
+        <ville code="SOU">
+            <nom>Sousse</nom>
+            <latitude>35.830</latitude>
+            <longitude>10.640</longitude>
+            <pointRdv>Gare de Sousse</pointRdv>
+            <pointRdv>Sahloul - pôle universitaire</pointRdv>
+        </ville>
+        <ville code="MON">
+            <nom>Monastir</nom>
+            <latitude>35.770</latitude>
+            <longitude>10.830</longitude>
+            <pointRdv>Faculté de Médecine de Monastir</pointRdv>
+        </ville>
+        <ville code="MAH">
+            <nom>Mahdia</nom>
+            <latitude>35.500</latitude>
+            <longitude>11.060</longitude>
+            <pointRdv>Station louage de Mahdia</pointRdv>
+        </ville>
+        <ville code="KAI">
+            <nom>Kairouan</nom>
+            <latitude>35.680</latitude>
+            <longitude>10.100</longitude>
+            <pointRdv>Bab Jalladine</pointRdv>
+        </ville>
+        <ville code="GAB">
+            <nom>Gabès</nom>
+            <latitude>33.880</latitude>
+            <longitude>10.100</longitude>
+            <pointRdv>Gare routière de Gabès</pointRdv>
+        </ville>
+        <ville code="GAF">
+            <nom>Gafsa</nom>
+            <latitude>34.430</latitude>
+            <longitude>8.780</longitude>
+            <pointRdv>Centre-ville de Gafsa</pointRdv>
+        </ville>
+        <ville code="DJE">
+            <nom>Djerba</nom>
+            <latitude>33.880</latitude>
+            <longitude>10.860</longitude>
+            <pointRdv>Houmt Souk - port</pointRdv>
+        </ville>
+        <ville code="NAB">
+            <nom>Nabeul</nom>
+            <latitude>36.450</latitude>
+            <longitude>10.730</longitude>
+            <pointRdv>Gare de Nabeul</pointRdv>
+        </ville>
+        <ville code="BIZ">
+            <nom>Bizerte</nom>
+            <latitude>37.270</latitude>
+            <longitude>9.870</longitude>
+            <pointRdv>Vieux port de Bizerte</pointRdv>
+        </ville>
+    </villes>
+
+    <!-- Distances routières connues (dans les deux sens). Les autres sont estimées. -->
+    <distances>
+        <distance de="SFX" vers="SEZ" km="9"/>
+        <distance de="SFX" vers="SED" km="7"/>
+        <distance de="SFX" vers="THY" km="11"/>
+        <distance de="SFX" vers="AGB" km="22"/>
+        <distance de="SFX" vers="MHR" km="35"/>
+        <distance de="SFX" vers="JEM" km="64"/>
+        <distance de="SFX" vers="TUN" km="270"/>
+        <distance de="SFX" vers="SOU" km="128"/>
+        <distance de="SFX" vers="MON" km="150"/>
+        <distance de="SFX" vers="MAH" km="105"/>
+        <distance de="SFX" vers="KAI" km="136"/>
+        <distance de="SFX" vers="GAB" km="137"/>
+        <distance de="SFX" vers="GAF" km="196"/>
+        <distance de="SFX" vers="DJE" km="245"/>
+        <distance de="SFX" vers="NAB" km="250"/>
+        <distance de="SFX" vers="BIZ" km="335"/>
+        <distance de="TUN" vers="SOU" km="140"/>
+        <distance de="TUN" vers="NAB" km="65"/>
+        <distance de="TUN" vers="BIZ" km="66"/>
+        <distance de="TUN" vers="KAI" km="155"/>
+        <distance de="SOU" vers="MON" km="22"/>
+        <distance de="SOU" vers="MAH" km="60"/>
+        <distance de="SOU" vers="KAI" km="57"/>
+        <distance de="SOU" vers="JEM" km="64"/>
+        <distance de="GAB" vers="DJE" km="105"/>
+    </distances>
+</referentiel>

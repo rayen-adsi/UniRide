@@ -1,0 +1,46 @@
+@startuml
+title UniRide - Diagramme de cas d'utilisation
+left to right direction
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+
+actor "Visiteur" as V
+actor "Étudiant" as E
+actor "Passager" as P
+actor "Conducteur" as C
+actor "Système Université\n(service SOAP)" as U <<système>>
+E <|-- P
+E <|-- C
+
+rectangle UniRide {
+  usecase "Consulter / rechercher\nles trajets" as UC1
+  usecase "S'inscrire" as UC2
+  usecase "Vérifier le statut\nd'étudiant" as UC2b
+  usecase "Se connecter /\nse déconnecter" as UC3
+  usecase "Gérer son profil\n(modifier, supprimer)" as UC4
+  usecase "Publier un trajet" as UC5
+  usecase "Calculer un\nprix conseillé" as UC5b
+  usecase "Modifier / annuler\nun trajet" as UC6
+  usecase "Accepter / refuser\nune demande" as UC7
+  usecase "Demander une place" as UC8
+  usecase "Annuler sa demande" as UC9
+  usecase "Échanger des messages\n(après acceptation)" as UC10
+  usecase "Consulter les\nnotifications" as UC11
+}
+V --> UC1
+V --> UC2
+UC2 ..> UC2b : <<include>>
+UC2b --> U
+E --> UC1
+E --> UC3
+E --> UC4
+E --> UC10
+E --> UC11
+C --> UC5
+UC5 ..> UC5b : <<include>>
+UC5b --> U
+C --> UC6
+C --> UC7
+P --> UC8
+P --> UC9
+@enduml

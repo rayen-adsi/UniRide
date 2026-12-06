@@ -1,0 +1,6 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:u="http://universite.soap.uniride.fss.tn/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <u:listerEtablissements/>
+   </soapenv:Body>
+</soapenv:Envelope>

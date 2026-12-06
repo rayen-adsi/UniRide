@@ -1,0 +1,10 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:t="http://tarification.soap.uniride.fss.tn/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <t:calculerPrixConseille>
+         <villeDepart>Sfax</villeDepart>
+         <destination>Tunis</destination>
+         <nbPlaces>3</nbPlaces>
+      </t:calculerPrixConseille>
+   </soapenv:Body>
+</soapenv:Envelope>

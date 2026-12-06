@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Registre officiel (simulé) de l'Université de Sfax.
+  Ce fichier est la "base de données" du service SOAP RegistreUniversite.
+  Il est validé par universite.xsd au démarrage du serveur et interrogé avec XPath.
+-->
+<universite nom="Université de Sfax"
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="universite.xsd">
+    <etablissements>
+        <etablissement code="FSS">
+            <nom>Faculté des Sciences de Sfax</nom>
+            <ville>Sfax</ville>
+            <domaineEmail>fss.usf.tn</domaineEmail>
+        </etablissement>
+        <etablissement code="ENIS">
+            <nom>École Nationale d'Ingénieurs de Sfax</nom>
+            <ville>Sfax</ville>
+            <domaineEmail>enis.tn</domaineEmail>
+        </etablissement>
+        <etablissement code="FSEGS">
+            <nom>Faculté des Sciences Économiques et de Gestion de Sfax</nom>
+            <ville>Sfax</ville>
+            <domaineEmail>fsegs.usf.tn</domaineEmail>
+        </etablissement>
+        <etablissement code="ISIMS">
+            <nom>Institut Supérieur d'Informatique et de Multimédia de Sfax</nom>
+            <ville>Sfax</ville>
+            <domaineEmail>isims.usf.tn</domaineEmail>
+        </etablissement>
+        <etablissement code="ENETC">
+            <nom>École Nationale d'Électronique et des Télécommunications de Sfax</nom>
+            <ville>Sfax</ville>
+            <domaineEmail>enetcom.usf.tn</domaineEmail>
+        </etablissement>
+    </etablissements>
+
+    <etudiants>
+        <!-- Étudiants déjà inscrits sur UniRide (voir database/uniride.sql) -->
+        <etudiant id="E01" etablissement="FSS">
+            <numInscription>20230001</numInscription>
+            <nom>Ben Salah</nom>
+            <prenom>Yasmine</prenom>
+            <email>yasmine.bensalah@fss.usf.tn</email>
+            <genre>F</genre>
+            <niveau>L3</niveau>
+            <filiere>LSI</filiere>
+            <anneeInscription>2023</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+        <etudiant id="E02" etablissement="FSS">
+            <numInscription>20230002</numInscription>
+            <nom>Trabelsi</nom>
+            <prenom>Ahmed</prenom>
+            <email>ahmed.trabelsi@fss.usf.tn</email>
+            <genre>M</genre>
+            <niveau>L3</niveau>
+            <filiere>LSI</filiere>
+            <anneeInscription>2023</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+        <etudiant id="E03" etablissement="FSS">
+            <numInscription>20230003</numInscription>
+            <nom>Gargouri</nom>
+            <prenom>Mariem</prenom>
+            <email>mariem.gargouri@fss.usf.tn</email>
+            <genre>F</genre>
+            <niveau>L3</niveau>
+            <filiere>LSI</filiere>
+            <anneeInscription>2023</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+        <etudiant id="E04" etablissement="ENIS">
+            <numInscription>20220004</numInscription>
+            <nom>Kammoun</nom>
+            <prenom>Omar</prenom>
+            <email>omar.kammoun@enis.tn</email>
+            <genre>M</genre>
+            <niveau>ING2</niveau>
+            <filiere>Génie Informatique</filiere>
+            <anneeInscription>2022</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+        <etudiant id="E05" etablissement="FSEGS">
+            <numInscription>20240005</numInscription>
+            <nom>Chaabane</nom>
+            <prenom>Rania</prenom>
+            <email>rania.chaabane@fsegs.usf.tn</email>
+            <genre>F</genre>
+            <niveau>L2</niveau>
+            <filiere>Gestion</filiere>
+            <anneeInscription>2024</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+        <etudiant id="E06" etablissement="ISIMS">
+            <numInscription>20230006</numInscription>
+            <nom>Ellouze</nom>
+            <prenom>Skander</prenom>
+            <email>skander.ellouze@isims.usf.tn</email>
+            <genre>M</genre>
+            <niveau>L3</niveau>
+            <filiere>Multimédia</filiere>
+            <anneeInscription>2023</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+
+        <!-- Étudiants inscrits à l'université mais PAS encore sur UniRide (pour la démo d'inscription) -->
+        <etudiant id="E07" etablissement="FSS">
+            <numInscription>20230007</numInscription>
+            <nom>Hammami</nom>
+            <prenom>Nour</prenom>
+            <email>nour.hammami@fss.usf.tn</email>
+            <genre>F</genre>
+            <niveau>L3</niveau>
+            <filiere>LSI</filiere>
+            <anneeInscription>2023</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+        <etudiant id="E08" etablissement="ENETC">
+            <numInscription>20240008</numInscription>
+            <nom>Jemli</nom>
+            <prenom>Fedi</prenom>
+            <email>fedi.jemli@enetcom.usf.tn</email>
+            <genre>M</genre>
+            <niveau>L1</niveau>
+            <filiere>Télécommunications</filiere>
+            <anneeInscription>2024</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+        <etudiant id="E09" etablissement="FSS">
+            <numInscription>20210009</numInscription>
+            <nom>Masmoudi</nom>
+            <prenom>Ines</prenom>
+            <email>ines.masmoudi@fss.usf.tn</email>
+            <genre>F</genre>
+            <niveau>M1</niveau>
+            <filiere>Informatique</filiere>
+            <anneeInscription>2021</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+        <etudiant id="E12" etablissement="ISIMS">
+            <numInscription>20240012</numInscription>
+            <nom>Ayadi</nom>
+            <prenom>Salma</prenom>
+            <email>salma.ayadi@isims.usf.tn</email>
+            <genre>F</genre>
+            <niveau>L1</niveau>
+            <filiere>Informatique</filiere>
+            <anneeInscription>2024</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+        <etudiant id="E13" etablissement="FSS">
+            <numInscription>20220013</numInscription>
+            <nom>Dammak</nom>
+            <prenom>Youssef</prenom>
+            <email>youssef.dammak@fss.usf.tn</email>
+            <genre>M</genre>
+            <niveau>M1</niveau>
+            <filiere>Mathématiques</filiere>
+            <anneeInscription>2022</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+        <etudiant id="E14" etablissement="ENIS">
+            <numInscription>20230014</numInscription>
+            <nom>Charfi</nom>
+            <prenom>Lina</prenom>
+            <email>lina.charfi@enis.tn</email>
+            <genre>F</genre>
+            <niveau>ING1</niveau>
+            <filiere>Génie Électrique</filiere>
+            <anneeInscription>2023</anneeInscription>
+            <statut>INSCRIT</statut>
+        </etudiant>
+
+        <!-- Cas d'erreur pour la démo des SOAP Faults -->
+        <etudiant id="E10" etablissement="ENIS">
+            <numInscription>20190010</numInscription>
+            <nom>Feki</nom>
+            <prenom>Karim</prenom>
+            <email>karim.feki@enis.tn</email>
+            <genre>M</genre>
+            <niveau>ING3</niveau>
+            <filiere>Génie Civil</filiere>
+            <anneeInscription>2019</anneeInscription>
+            <statut>DIPLOME</statut>
+        </etudiant>
+        <etudiant id="E11" etablissement="FSEGS">
+            <numInscription>20230011</numInscription>
+            <nom>Sellami</nom>
+            <prenom>Aziz</prenom>
+            <email>aziz.sellami@fsegs.usf.tn</email>
+            <genre>M</genre>
+            <niveau>L3</niveau>
+            <filiere>Finance</filiere>
+            <anneeInscription>2023</anneeInscription>
+            <statut>SUSPENDU</statut>
+        </etudiant>
+    </etudiants>
+</universite>

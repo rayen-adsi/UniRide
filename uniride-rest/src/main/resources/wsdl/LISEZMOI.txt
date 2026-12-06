@@ -1,0 +1,10 @@
+Copie locale des contrats des services SOAP (projet uniride-soap).
+Le plugin jaxws-maven-plugin (goal wsimport) génère le proxy client à partir de ces fichiers
+pendant "mvn package", même si le serveur SOAP n'est pas lancé.
+
+Si les services SOAP changent, régénérer ces fichiers avec le serveur SOAP lancé :
+  http://localhost:8081/universite?wsdl    -> universite.wsdl
+  http://localhost:8081/universite?xsd=1   -> universite_schema1.xsd
+  http://localhost:8081/tarification?wsdl  -> tarification.wsdl
+  http://localhost:8081/tarification?xsd=1 -> tarification_schema1.xsd
+puis remplacer dans chaque .wsdl l'URL "...?xsd=1" par le nom du fichier .xsd local.

@@ -1,0 +1,36 @@
+@startuml
+title Séquence - Inscription avec vérification SOAP
+autonumber
+actor "Étudiante" as U
+participant "Interface web\n(JavaScript)" as UI
+participant "AuthResource\n(REST / JAX-RS)" as R
+participant "AuthMetier" as M
+participant "RegistreClient\n(proxy wsimport)" as PX
+participant "RegistreUniversiteService\n(SOAP / JAX-WS)" as S
+database "universite.xml\n(XPath)" as X
+database "MySQL" as DB
+
+U -> UI : remplit le formulaire
+UI -> R : POST /api/auth/inscription (JSON)
+R -> M : inscrire(requete)
+M -> M : valider les champs (8 chiffres, email, mdp)
+M -> DB : SELECT ... existe ?
+M -> PX : verifierEtudiant(num, email)
+PX -> S : requête SOAP (enveloppe XML)
+S -> X : //etudiant[numInscription=$num]
+X --> S : nœud <etudiant>
+alt étudiant inscrit
+  S --> PX : réponse SOAP : EtudiantUniversite (JAXB)
+  PX --> M : objet EtudiantUniversite
+  M -> DB : INSERT etudiant + notification + jeton (transaction)
+  M --> R : AuthReponse(token, etudiant)
+  R --> UI : 201 Created (JSON)
+  UI --> U : confettis + bienvenue
+else inconnu / diplômé / suspendu
+  S --> PX : SOAP Fault (EtudiantInconnuFault / VerificationEchoueeFault)
+  PX --> M : exception -> MetierException(404/403)
+  M --> R : exception
+  R --> UI : 404 ou 403 { "message": "..." }
+  UI --> U : message d'erreur clair
+end
+@enduml

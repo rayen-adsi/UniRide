@@ -1,0 +1,38 @@
+@startuml
+title Séquence - Demande de place, acceptation et notifications
+autonumber
+actor "Passager" as P
+actor "Conducteur" as C
+participant "Interface web" as UI
+participant "Service REST" as R
+database "MySQL" as DB
+
+P -> UI : « Demander une place »
+UI -> R : POST /api/trajets/{id}/demandes
+R -> DB : vérifications (trajet actif, places, pas son trajet,\nentre étudiantes, pas de doublon)
+R -> DB : INSERT demande (EN_ATTENTE)\n+ INSERT notification NOUVELLE_DEMANDE
+R --> UI : 201 Created
+loop toutes les 8 secondes (actualisation périodique)
+  UI -> R : GET /api/notifications/compteur
+  R --> UI : { notifications: 1, messages: 0 }
+end
+C -> UI : « Accepter »
+UI -> R : PUT /api/demandes/{id} { statut: ACCEPTEE }
+group Transaction SQL
+  R -> DB : SELECT places_disponibles ... FOR UPDATE (verrou)
+  alt places suffisantes
+    R -> DB : UPDATE trajet SET places_disponibles = places_disponibles - n
+    R -> DB : UPDATE demande SET statut = 'ACCEPTEE'
+    R -> DB : INSERT notification DEMANDE_ACCEPTEE
+    R -> DB : COMMIT
+    R --> UI : 200 OK
+  else plus assez de places
+    R -> DB : ROLLBACK
+    R --> UI : 409 Conflict
+  end
+end
+P -> UI : ouvre la messagerie
+loop toutes les 3 secondes
+  UI -> R : GET /api/demandes/{id}/messages?apres=dernierId
+end
+@enduml

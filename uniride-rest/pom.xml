@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>tn.fss.uniride</groupId>
+    <artifactId>uniride-rest</artifactId>
+    <version>1.0</version>
+    <packaging>war</packaging>
+    <name>UniRide - Service REST + interface web</name>
+
+    <properties>
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <jersey.version>3.1.5</jersey.version>
+    </properties>
+
+    <dependencies>
+        <!-- JAX-RS avec Jersey (déployé sur Tomcat 10) -->
+        <dependency>
+            <groupId>org.glassfish.jersey.containers</groupId>
+            <artifactId>jersey-container-servlet</artifactId>
+            <version>${jersey.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jersey.inject</groupId>
+            <artifactId>jersey-hk2</artifactId>
+            <version>${jersey.version}</version>
+        </dependency>
+        <!-- Conversion objets Java <-> JSON -->
+        <dependency>
+            <groupId>org.glassfish.jersey.media</groupId>
+            <artifactId>jersey-media-json-jackson</artifactId>
+            <version>${jersey.version}</version>
+        </dependency>
+        <!-- Conversion objets Java <-> XML (GET /api/trajets avec Accept: application/xml) -->
+        <dependency>
+            <groupId>org.glassfish.jersey.media</groupId>
+            <artifactId>jersey-media-jaxb</artifactId>
+            <version>${jersey.version}</version>
+        </dependency>
+
+        <!-- Pilote JDBC MySQL -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>8.3.0</version>
+        </dependency>
+
+        <!-- Client SOAP : runtime JAX-WS utilisé par le proxy généré par wsimport -->
+        <dependency>
+            <groupId>jakarta.xml.ws</groupId>
+            <artifactId>jakarta.xml.ws-api</artifactId>
+            <version>4.0.1</version>
+        </dependency>
+        <dependency>
+            <groupId>com.sun.xml.ws</groupId>
+            <artifactId>jaxws-rt</artifactId>
+            <version>4.0.2</version>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>uniride</finalName>
+        <plugins>
+            <!--
+              wsimport : génère le PROXY client (stub) à partir des contrats WSDL
+              copiés dans src/main/resources/wsdl. Les classes générées sont dans
+              target/generated-sources/wsimport (packages tn.fss.uniride.soapclient.*).
+            -->
+            <plugin>
+                <groupId>com.sun.xml.ws</groupId>
+                <artifactId>jaxws-maven-plugin</artifactId>
+                <version>4.0.2</version>
+                <executions>
+                    <execution>
+                        <id>wsimport-universite</id>
+                        <goals><goal>wsimport</goal></goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/resources/wsdl</wsdlDirectory>
+                            <wsdlFiles><wsdlFile>universite.wsdl</wsdlFile></wsdlFiles>
+                            <wsdlLocation>/wsdl/universite.wsdl</wsdlLocation>
+                            <packageName>tn.fss.uniride.soapclient.universite</packageName>
+                            <staleFile>${project.build.directory}/jaxws/stale/universite.stale</staleFile>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>wsimport-tarification</id>
+                        <goals><goal>wsimport</goal></goals>
+                        <configuration>
+                            <wsdlDirectory>${project.basedir}/src/main/resources/wsdl</wsdlDirectory>
+                            <wsdlFiles><wsdlFile>tarification.wsdl</wsdlFile></wsdlFiles>
+                            <wsdlLocation>/wsdl/tarification.wsdl</wsdlLocation>
+                            <packageName>tn.fss.uniride.soapclient.tarification</packageName>
+                            <staleFile>${project.build.directory}/jaxws/stale/tarification.stale</staleFile>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.4.0</version>
+                <configuration>
+                    <failOnMissingWebXml>false</failOnMissingWebXml>
+                </configuration>
+            </plugin>
+            <!-- mvn compile exec:java  => démo du client SOAP en console (proxy) -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.1.1</version>
+                <configuration>
+                    <mainClass>tn.fss.uniride.service.soap.DemoClientSoap</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

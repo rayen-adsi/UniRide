@@ -1,0 +1,12 @@
+# Dossiers générés par Maven / IntelliJ
+target/
+.idea/
+*.iml
+out/
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Archive WAR generee et ancienne version de la video
+*.war
+demo/UniRide-demo.mp4

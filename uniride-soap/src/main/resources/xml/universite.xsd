@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Schéma du registre officiel de l'Université de Sfax.
+  Il valide la STRUCTURE (éléments, ordre, attributs) et les VALEURS
+  (types simples avec restrictions : pattern, enumeration, bornes).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- ===================== Types simples (restrictions) ===================== -->
+
+    <!-- Numéro d'inscription : exactement 8 chiffres -->
+    <xs:simpleType name="NumInscriptionType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[0-9]{8}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Code établissement : 2 à 6 lettres majuscules (FSS, ENIS...) -->
+    <xs:simpleType name="CodeEtablissementType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{2,6}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Email universitaire -->
+    <xs:simpleType name="EmailType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-z0-9._\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="NomType">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="2"/>
+            <xs:maxLength value="40"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="GenreType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="F"/>
+            <xs:enumeration value="M"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="NiveauType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="L1"/>
+            <xs:enumeration value="L2"/>
+            <xs:enumeration value="L3"/>
+            <xs:enumeration value="M1"/>
+            <xs:enumeration value="M2"/>
+            <xs:enumeration value="ING1"/>
+            <xs:enumeration value="ING2"/>
+            <xs:enumeration value="ING3"/>
+            <xs:enumeration value="DOC"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AnneeType">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="2015"/>
+            <xs:maxInclusive value="2030"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="StatutType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="INSCRIT"/>
+            <xs:enumeration value="SUSPENDU"/>
+            <xs:enumeration value="DIPLOME"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ===================== Types complexes ===================== -->
+
+    <xs:complexType name="EtablissementType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="ville" type="xs:string"/>
+            <xs:element name="domaineEmail" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="code" type="CodeEtablissementType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="EtudiantType">
+        <xs:sequence>
+            <xs:element name="numInscription" type="NumInscriptionType"/>
+            <xs:element name="nom" type="NomType"/>
+            <xs:element name="prenom" type="NomType"/>
+            <xs:element name="email" type="EmailType"/>
+            <xs:element name="genre" type="GenreType"/>
+            <xs:element name="niveau" type="NiveauType"/>
+            <xs:element name="filiere" type="xs:string"/>
+            <xs:element name="anneeInscription" type="AnneeType"/>
+            <xs:element name="statut" type="StatutType"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:ID" use="required"/>
+        <xs:attribute name="etablissement" type="CodeEtablissementType" use="required"/>
+    </xs:complexType>
+
+    <!-- ===================== Élément racine ===================== -->
+
+    <xs:element name="universite">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="etablissements">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="etablissement" type="EtablissementType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="etudiants">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="etudiant" type="EtudiantType" minOccurs="0" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+            <xs:attribute name="nom" type="xs:string" use="required"/>
+        </xs:complexType>
+
+        <!-- Contraintes d'intégrité (comme en base de données) -->
+        <xs:key name="cleEtablissement">
+            <xs:selector xpath="etablissements/etablissement"/>
+            <xs:field xpath="@code"/>
+        </xs:key>
+        <!-- Chaque étudiant doit référencer un établissement existant -->
+        <xs:keyref name="refEtablissement" refer="cleEtablissement">
+            <xs:selector xpath="etudiants/etudiant"/>
+            <xs:field xpath="@etablissement"/>
+        </xs:keyref>
+        <xs:unique name="numInscriptionUnique">
+            <xs:selector xpath="etudiants/etudiant"/>
+            <xs:field xpath="numInscription"/>
+        </xs:unique>
+        <xs:unique name="emailUnique">
+            <xs:selector xpath="etudiants/etudiant"/>
+            <xs:field xpath="email"/>
+        </xs:unique>
+    </xs:element>
+</xs:schema>

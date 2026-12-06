@@ -1,0 +1,29 @@
+@startuml
+title Diagramme de déploiement - UniRide
+node "PC de l'étudiant" as client {
+  artifact "Navigateur\nHTML / CSS / JavaScript" as nav
+}
+node "Serveur Tomcat 10 (port 8080)" as tomcat {
+  artifact "uniride.war" as war {
+    component "Interface web\n(fichiers statiques)" as web
+    component "Service REST\nJersey (JAX-RS)" as rest
+    component "Proxy SOAP\n(généré par wsimport)" as proxy
+  }
+}
+node "Serveur SOAP (port 8081)\nEndpoint.publish()" as soap {
+  component "RegistreUniversiteService" as s1
+  component "TarificationService" as s2
+  file "universite.xml + .xsd" as x1
+  file "villes.xml + .xsd" as x2
+}
+database "MySQL (port 3306)\nbase uniride" as db
+
+nav --> web : HTTP (pages)
+nav --> rest : HTTP + JSON\n(fetch)
+rest --> db : JDBC
+rest --> proxy
+proxy --> s1 : HTTP + SOAP/XML
+proxy --> s2 : HTTP + SOAP/XML
+s1 --> x1 : JAXP + XPath
+s2 --> x2 : JAXP + XPath
+@enduml

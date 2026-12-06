@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?><xs:schema xmlns:tns="http://tarification.soap.uniride.fss.tn/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://tarification.soap.uniride.fss.tn/">
+
+<xs:element name="VilleInconnueFault" nillable="true" type="tns:faultInfo"/>
+
+<xs:element name="calculerPrixConseille" type="tns:calculerPrixConseille"/>
+
+<xs:element name="calculerPrixConseilleResponse" type="tns:calculerPrixConseilleResponse"/>
+
+<xs:element name="listerVilles" type="tns:listerVilles"/>
+
+<xs:element name="listerVillesResponse" type="tns:listerVillesResponse"/>
+
+<xs:element name="prixConseille" type="tns:prixConseille"/>
+
+<xs:complexType name="listerVilles">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listerVillesResponse">
+<xs:sequence>
+<xs:element name="ville" type="tns:ville" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="ville">
+<xs:sequence>
+<xs:element name="code" type="xs:string" minOccurs="0"/>
+<xs:element name="nom" type="xs:string" minOccurs="0"/>
+<xs:element name="latitude" type="xs:double"/>
+<xs:element name="longitude" type="xs:double"/>
+<xs:element name="pointRdv" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="calculerPrixConseille">
+<xs:sequence>
+<xs:element name="villeDepart" type="xs:string" minOccurs="0"/>
+<xs:element name="destination" type="xs:string" minOccurs="0"/>
+<xs:element name="nbPlaces" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="calculerPrixConseilleResponse">
+<xs:sequence>
+<xs:element name="prix" type="tns:prixConseille" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="prixConseille">
+<xs:sequence>
+<xs:element name="villeDepart" type="xs:string" minOccurs="0"/>
+<xs:element name="destination" type="xs:string" minOccurs="0"/>
+<xs:element name="distanceKm" type="xs:int"/>
+<xs:element name="methode" type="xs:string" minOccurs="0"/>
+<xs:element name="coutCarburantTotal" type="xs:double"/>
+<xs:element name="nbPlaces" type="xs:int"/>
+<xs:element name="prixParPlace" type="xs:double"/>
+<xs:element name="co2EconomiseKgParPassager" type="xs:double"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="faultInfo">
+<xs:sequence>
+<xs:element name="code" type="xs:string" minOccurs="0"/>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

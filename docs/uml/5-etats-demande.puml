@@ -1,0 +1,13 @@
+@startuml
+title Diagramme d'états - Demande de réservation
+[*] --> EN_ATTENTE : le passager demande\nune place
+EN_ATTENTE --> ACCEPTEE : le conducteur accepte\n[places suffisantes]\n/ places -= n
+EN_ATTENTE --> REFUSEE : le conducteur refuse\nou trajet complet
+EN_ATTENTE --> ANNULEE : le passager annule\nou trajet annulé
+ACCEPTEE --> ANNULEE : le passager annule\n/ places += n
+ACCEPTEE --> ANNULEE : le conducteur annule\nle trajet
+ANNULEE --> EN_ATTENTE : le passager\nredemande
+REFUSEE --> [*]
+ACCEPTEE --> [*] : trajet terminé
+note right of ACCEPTEE : la messagerie privée\nest ouverte
+@enduml

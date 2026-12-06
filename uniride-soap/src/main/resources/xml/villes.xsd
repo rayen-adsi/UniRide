@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Schéma du référentiel des villes, points de rendez-vous et distances (service Tarification) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <xs:simpleType name="CodeVilleType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Z]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="LatitudeType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="30"/>
+            <xs:maxInclusive value="38"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="LongitudeType">
+        <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="7"/>
+            <xs:maxInclusive value="12"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="KmType">
+        <xs:restriction base="xs:positiveInteger">
+            <xs:maxInclusive value="800"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="PrixPositifType">
+        <xs:restriction base="xs:decimal">
+            <xs:minExclusive value="0"/>
+            <xs:fractionDigits value="3"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:complexType name="VilleType">
+        <xs:sequence>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="latitude" type="LatitudeType"/>
+            <xs:element name="longitude" type="LongitudeType"/>
+            <xs:element name="pointRdv" type="xs:string" minOccurs="1" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="code" type="CodeVilleType" use="required"/>
+    </xs:complexType>
+
+    <xs:complexType name="DistanceType">
+        <xs:attribute name="de" type="CodeVilleType" use="required"/>
+        <xs:attribute name="vers" type="CodeVilleType" use="required"/>
+        <xs:attribute name="km" type="KmType" use="required"/>
+    </xs:complexType>
+
+    <xs:element name="referentiel">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="parametres">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="prixCarburantLitre" type="PrixPositifType"/>
+                            <xs:element name="consommationL100km" type="PrixPositifType"/>
+                            <xs:element name="facteurRoute" type="PrixPositifType"/>
+                            <xs:element name="co2KgParKm" type="PrixPositifType"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="villes">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="ville" type="VilleType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+                <xs:element name="distances">
+                    <xs:complexType>
+                        <xs:sequence>
+                            <xs:element name="distance" type="DistanceType" maxOccurs="unbounded"/>
+                        </xs:sequence>
+                    </xs:complexType>
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+
+        <xs:key name="cleVille">
+            <xs:selector xpath="villes/ville"/>
+            <xs:field xpath="@code"/>
+        </xs:key>
+        <xs:keyref name="refVilleDepart" refer="cleVille">
+            <xs:selector xpath="distances/distance"/>
+            <xs:field xpath="@de"/>
+        </xs:keyref>
+        <xs:keyref name="refVilleArrivee" refer="cleVille">
+            <xs:selector xpath="distances/distance"/>
+            <xs:field xpath="@vers"/>
+        </xs:keyref>
+    </xs:element>
+</xs:schema>

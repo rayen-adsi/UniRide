@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:u="http://universite.soap.uniride.fss.tn/">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <u:verifierEtudiant>
+         <numInscription>20230007</numInscription>
+         <email>nour.hammami@fss.usf.tn</email>
+      </u:verifierEtudiant>
+   </soapenv:Body>
+</soapenv:Envelope>

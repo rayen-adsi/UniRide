@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8'?><xs:schema xmlns:tns="http://universite.soap.uniride.fss.tn/" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://universite.soap.uniride.fss.tn/">
+
+<xs:element name="EtudiantInconnuFault" nillable="true" type="tns:faultInfo"/>
+
+<xs:element name="VerificationEchoueeFault" nillable="true" type="tns:faultInfo"/>
+
+<xs:element name="etudiantUniversite" type="tns:etudiantUniversite"/>
+
+<xs:element name="listerEtablissements" type="tns:listerEtablissements"/>
+
+<xs:element name="listerEtablissementsResponse" type="tns:listerEtablissementsResponse"/>
+
+<xs:element name="verifierEtudiant" type="tns:verifierEtudiant"/>
+
+<xs:element name="verifierEtudiantResponse" type="tns:verifierEtudiantResponse"/>
+
+<xs:complexType name="listerEtablissements">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listerEtablissementsResponse">
+<xs:sequence>
+<xs:element name="etablissement" type="tns:etablissement" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="etablissement">
+<xs:sequence>
+<xs:element name="code" type="xs:string" minOccurs="0"/>
+<xs:element name="nom" type="xs:string" minOccurs="0"/>
+<xs:element name="ville" type="xs:string" minOccurs="0"/>
+<xs:element name="domaineEmail" type="xs:string" minOccurs="0"/>
+<xs:element name="nombreEtudiants" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="verifierEtudiant">
+<xs:sequence>
+<xs:element name="numInscription" type="xs:string" minOccurs="0"/>
+<xs:element name="email" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="verifierEtudiantResponse">
+<xs:sequence>
+<xs:element name="etudiant" type="tns:etudiantUniversite" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="etudiantUniversite">
+<xs:sequence>
+<xs:element name="numInscription" type="xs:string" minOccurs="0"/>
+<xs:element name="nom" type="xs:string" minOccurs="0"/>
+<xs:element name="prenom" type="xs:string" minOccurs="0"/>
+<xs:element name="email" type="xs:string" minOccurs="0"/>
+<xs:element name="genre" type="xs:string" minOccurs="0"/>
+<xs:element name="niveau" type="xs:string" minOccurs="0"/>
+<xs:element name="filiere" type="xs:string" minOccurs="0"/>
+<xs:element name="codeEtablissement" type="xs:string" minOccurs="0"/>
+<xs:element name="nomEtablissement" type="xs:string" minOccurs="0"/>
+<xs:element name="statut" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="faultInfo">
+<xs:sequence>
+<xs:element name="code" type="xs:string" minOccurs="0"/>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>

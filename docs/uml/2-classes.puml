@@ -1,0 +1,90 @@
+@startuml
+title UniRide - Diagramme de classes (modèle métier)
+hide empty methods
+skinparam classAttributeIconSize 0
+
+class Etudiant {
+  -id : int
+  -numInscription : String
+  -nom, prenom : String
+  -email : String
+  -telephone : String
+  -genre : String
+  -niveau, filiere : String
+  -etablissementCode : String
+  -estConducteur : boolean
+  -voiture : String
+  -bio : String
+}
+class Trajet {
+  -id : int
+  -villeDepart, destination : String
+  -pointRdv : String
+  -dateDepart : String
+  -heureDepart : String
+  -placesTotal : int
+  -placesDisponibles : int
+  -prix : Double
+  -prixConseille : Double
+  -distanceKm : Integer
+  -entreEtudiantes : boolean
+  -statut : StatutTrajet
+}
+class Demande {
+  -id : int
+  -nbPlaces : int
+  -message : String
+  -statut : StatutDemande
+  -dateDemande : String
+  -dateReponse : String
+}
+class Message {
+  -id : int
+  -contenu : String
+  -dateEnvoi : String
+  -lu : boolean
+}
+class Notification {
+  -id : int
+  -type : TypeNotification
+  -titre, contenu : String
+  -referenceId : Integer
+  -lue : boolean
+}
+class Jeton {
+  -token : String
+  -dateExpiration : DateTime
+}
+enum StatutTrajet {
+  ACTIF
+  ANNULE
+  TERMINE
+}
+enum StatutDemande {
+  EN_ATTENTE
+  ACCEPTEE
+  REFUSEE
+  ANNULEE
+}
+enum TypeNotification {
+  NOUVELLE_DEMANDE
+  DEMANDE_ACCEPTEE
+  DEMANDE_REFUSEE
+  DEMANDE_ANNULEE
+  NOUVEAU_MESSAGE
+  TRAJET_MODIFIE
+  TRAJET_ANNULE
+  BIENVENUE
+}
+
+Etudiant "1 conducteur" -- "0..*" Trajet : publie >
+Etudiant "1 passager" -- "0..*" Demande : envoie >
+Trajet "1" *-- "0..*" Demande : reçoit >
+Demande "1" *-- "0..*" Message : conversation >
+Etudiant "1 expéditeur" -- "0..*" Message
+Etudiant "1 destinataire" -- "0..*" Notification
+Etudiant "1" -- "0..*" Jeton : sessions >
+Trajet ..> StatutTrajet
+Demande ..> StatutDemande
+Notification ..> TypeNotification
+@enduml
